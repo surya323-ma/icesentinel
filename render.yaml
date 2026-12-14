@@ -1,0 +1,25 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+services:
+  - type: web
+    name: icesentinel
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free                 # 512 MB RAM, sleeps after ~15 min idle, ephemeral disk. Use `starter` for always-on.
+    region: oregon             # or frankfurt / singapore / ohio / virginia
+    healthCheckPath: /health
+    autoDeploy: true           # redeploy on every push to the default branch
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      # Conservative limits for the 512 MB free instance. Raise them on starter/standard.
+      - key: MAX_UPLOAD_MB
+        value: "50"
+      - key: MAX_VIDEO_SECONDS
+        value: "90"
+      - key: MAX_PROCESS_WIDTH
+        value: "640"
+      - key: MAX_CONCURRENT_JOBS
+        value: "1"
+      - key: JOB_TTL_HOURS
+        value: "3"

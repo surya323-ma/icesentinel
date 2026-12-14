@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IceSentinel - Lake Ice Break Monitoring</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">&#9670;</span> IceSentinel <small id="ver"></small></div>
+  <nav><a href="/docs" target="_blank">API docs</a><a href="/health" target="_blank">Health</a></nav>
+</header>
+
+<main class="layout">
+  <section class="col">
+    <div class="card">
+      <h2>1 &middot; Upload footage</h2>
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept="video/*,image/*" hidden>
+        <strong id="dropTitle">Drop a video here, or click to browse</strong>
+        <span id="dropSub" class="muted">MP4 / MOV / AVI / MKV / WebM</span>
+      </label>
+
+      <h2>2 &middot; Settings</h2>
+      <div class="grid2">
+        <label>Visible lake width (km)<input id="lakeWidth" type="number" min="1" step="1" value="60"></label>
+        <label>Analyse every Nth frame<input id="sampleEvery" type="number" min="1" max="30" value="3"></label>
+        <label>Smoothing (0-1)<input id="alpha" type="number" min="0" max="1" step="0.05" value="0.25"></label>
+        <label>Ignore top of frame (%)<input id="ignoreTop" type="number" min="0" max="40" step="1" value="0"></label>
+      </div>
+      <details>
+        <summary>Advanced colour thresholds (HSV)</summary>
+        <div class="grid3">
+          <label>H min<input id="hL" type="number" min="0" max="179" value="90"></label>
+          <label>S min<input id="sL" type="number" min="0" max="255" value="30"></label>
+          <label>V min<input id="vL" type="number" min="0" max="255" value="40"></label>
+          <label>H max<input id="hU" type="number" min="0" max="179" value="130"></label>
+          <label>S max<input id="sU" type="number" min="0" max="255" value="255"></label>
+          <label>V max<input id="vU" type="number" min="0" max="255" value="255"></label>
+        </div>
+      </details>
+      <div class="formats"><span class="muted">Extra output formats:</span>
+        <label class="chk"><input type="checkbox" value="avi"> AVI</label>
+        <label class="chk"><input type="checkbox" value="mov"> MOV</label>
+        <label class="chk"><input type="checkbox" value="webm"> WebM</label>
+      </div>
+
+      <div class="row">
+        <label class="grow">Preview at (s)<input id="previewTime" type="number" min="0" step="1" value="30"></label>
+        <button id="btnPreview" class="ghost" disabled>Preview frame</button>
+        <button id="btnRun" class="primary" disabled>Run analysis</button>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>Jobs</h2>
+      <ul id="jobs" class="jobs"><li class="muted">No jobs yet.</li></ul>
+    </div>
+  </section>
+
+  <section class="col wide">
+    <div class="card" id="previewCard" hidden>
+      <h2>Frame preview</h2>
+      <img id="previewImg" alt="Preview of the detection on one frame">
+      <div id="previewKpis" class="kpis"></div>
+    </div>
+
+    <div class="card" id="detail" hidden>
+      <div class="between">
+        <h2 id="dTitle">Job</h2>
+        <div><button id="btnCancel" class="ghost" hidden>Cancel</button> <button id="btnDelete" class="ghost danger">Delete</button></div>
+      </div>
+      <div id="progressWrap" class="progress"><div id="bar"></div></div>
+      <p id="dMsg" class="muted"></p>
+      <div id="results" hidden>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div id="kpis" class="kpis"></div>
+        <h3>Trends</h3>
+        <canvas id="chart" width="900" height="260"></canvas>
+        <div class="legend"><span class="sw s1"></span>Extent (km) <span class="sw s2"></span>Open water (%) <span class="sw s3"></span>Rapid-change alert</div>
+        <h3>Downloads</h3>
+        <div id="downloads" class="downloads"></div>
+      </div>
+    </div>
+
+    <div class="card empty" id="emptyCard">
+      <h2>How it works</h2>
+      <p>Upload aerial footage, tune the water colour range with <em>Preview frame</em>, then run the analysis. IceSentinel segments open water in HSV space, tracks the main ice break, converts pixels to kilometres, and exports an annotated video, CSV, JSON summary and trend chart.</p>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

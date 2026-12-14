@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+data/
+output/
+*.log
+.DS_Store
+# keep the small demo clip, ignore other videos
+*.mp4
+*.avi
+*.mov
+*.webm
+!samples/sample_lake_michigan.mp4

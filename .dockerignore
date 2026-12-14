@@ -1,0 +1,16 @@
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.venv
+venv
+data
+output
+tests
+docs
+legacy
+*.mp4
+!samples/*.mp4
+.env

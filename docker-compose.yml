@@ -1,0 +1,19 @@
+services:
+  icesentinel:
+    build: .
+    image: icesentinel:latest
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      DATA_DIR: /data
+      MAX_UPLOAD_MB: "200"
+      MAX_PROCESS_WIDTH: "1280"
+      MAX_VIDEO_SECONDS: "600"
+      MAX_CONCURRENT_JOBS: "1"
+      JOB_TTL_HOURS: "24"
+    volumes:
+      - icesentinel-data:/data
+    restart: unless-stopped
+volumes:
+  icesentinel-data:
